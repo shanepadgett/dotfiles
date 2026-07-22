@@ -1,9 +1,11 @@
 suppress_unstable_features_warning = true
 personality = "pragmatic"
-model = "gpt-5.5"
-model_reasoning_effort = "low"
+model = "gpt-5.6-sol"
+model_reasoning_effort = "medium"
 sandbox_mode = "workspace-write"
 service_tier = "default"
+
+notify = ["/Users/spadgett/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
 
 [features]
 responses_websockets_v2 = true
@@ -51,21 +53,30 @@ args = [ "--app", "visual_studio_code", "--agent", "codexCLI" ]
 
 [mcp_servers.node_repl]
 args = []
-command = "/Applications/Codex.app/Contents/Resources/node_repl"
+command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = ""
-NODE_REPL_NODE_PATH = "/Applications/Codex.app/Contents/Resources/node"
+NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
 NODE_REPL_TRUSTED_CODE_PATHS = "/Users/spadgett/.codex"
 CODEX_HOME = "/Users/spadgett/.codex"
-NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "4b6bfaf4ed2ce9b5cd68e60a61642eb4927a36306ba8c8993f6058607b3530fb"
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "330cfa6875d3acd34ed3d321d03e97c0dd9ee3c1855467f2600215089f2d8279,6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f"
 BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = "Control desktop apps on macOS through Computer Use."
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-CODEX_CLI_PATH = "/Applications/Codex.app/Contents/Resources/codex"
+BROWSER_USE_CODEX_APP_VERSION = "26.715.31251"
+SKY_CUA_SERVICE_PATH = "/Users/spadgett/.codex/plugins/cache/openai-bundled/computer-use/1.0.1000451/Codex Computer Use.app"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex"
+
+[mcp_servers.computer-use]
+command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+args = ["mcp"]
+cwd = "."
+enabled = false
 
 [projects."/Users/spadgett/dev/work/agent-readiness"]
 trust_level = "trusted"
@@ -112,6 +123,36 @@ trust_level = "trusted"
 [projects."/Users/spadgett/dev/work/foundry"]
 trust_level = "trusted"
 
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-06-24/wha"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-06-24/figma-app-connector-68df038e0ba48191908c8434991bbac2"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-06-30/wher"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/dev/work/patient-reported-data-workflows"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-07-06/agent"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-07-09/do"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/dev/work/ai-training"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/dev/work/athena-ai-marketplace"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-07-11/new-chat"]
+trust_level = "trusted"
+
+[projects."/Users/spadgett/Library/CloudStorage/OneDrive-athenahealth/Documents/Codex/2026-07-17/wha"]
+trust_level = "trusted"
+
 [sandbox_workspace_write]
 network_access = true
 
@@ -119,14 +160,20 @@ network_access = true
 "gpt-5.3-codex" = "gpt-5.4"
 
 [marketplaces.openai-bundled]
-last_updated = "2026-06-05T06:54:41Z"
+last_updated = "2026-07-17T23:13:47Z"
 source_type = "local"
 source = "/Users/spadgett/.codex/.tmp/bundled-marketplaces/openai-bundled"
 
 [marketplaces.openai-primary-runtime]
-last_updated = "2026-06-02T20:16:28Z"
+last_updated = "2026-07-16T14:16:39Z"
 source_type = "local"
 source = "/Users/spadgett/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.athena-ai-marketplace]
+last_updated = "2026-07-17T23:13:48Z"
+last_revision = "3c245f628599b3155a6825770962e87209224075"
+source_type = "git"
+source = "https://bitbucket.athenahealth.com/scm/am/athena-ai-marketplace.git"
 
 [plugins."documents@openai-primary-runtime"]
 enabled = true
@@ -155,13 +202,28 @@ enabled = true
 [plugins."sites@openai-bundled"]
 enabled = true
 
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
 [plugins."browser@openai-bundled"]
 enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = false
 
 [desktop]
 ambient-suggestions-enabled = false
 appearanceTheme = "dark"
-appearanceDarkCodeThemeId = "gruvbox"
+appearanceDarkCodeThemeId = "github"
 usePointerCursors = true
 mac-menu-bar-enabled = false
 followUpQueueMode = "steer"
@@ -173,16 +235,27 @@ git-pull-request-merge-method = "squash"
 git-commit-instructions = "use conventional commits. stick to simple one line commit messages that capture the utility of the change. reserve feat/fix for user facing things that should end up on a changelog."
 notifications-turn-mode = "always"
 hotkey-window-projectless-default-enabled = true
+dock-icon-preference = "app-default"
+conversationDetailMode = "STEPS_COMMANDS"
+show-context-window-usage = true
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh"]
 
 [desktop.appearanceDarkChromeTheme]
-accent = "#458588"
+accent = "#1f6feb"
 contrast = 60
-ink = "#ebdbb2"
+ink = "#e6edf3"
 opaqueWindows = false
-surface = "#282828"
+surface = "#0d1117"
 
 [desktop.appearanceDarkChromeTheme.fonts]
+code = '"Jetbrains Mono"'
+ui = "Inter"
 [desktop.appearanceDarkChromeTheme.semanticColors]
-diffAdded = "#ebdbb2"
-diffRemoved = "#cc241d"
-skill = "#b16286"
+diffAdded = "#3fb950"
+diffRemoved = "#f85149"
+skill = "#bc8cff"
+
+[shell_environment_policy.set]
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "330cfa6875d3acd34ed3d321d03e97c0dd9ee3c1855467f2600215089f2d8279,6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/spadgett/.codex"

@@ -13,7 +13,7 @@
   "window.zoomLevel": 2,
   "git.ignoreRebaseWarning": true,
   "[json]": {
-    "editor.defaultFormatter": "oxc.oxc-vscode"
+    "editor.defaultFormatter": "oxc.oxc-vscode",
   },
   "editor.formatOnSave": true,
   "files.autoSave": "afterDelay",
@@ -22,10 +22,12 @@
     "https://developer.microsoft.com/json-schemas/": true,
     "https://json-schema.org/": true,
     "https://json.schemastore.org/": true,
+    "https://raw.githubusercontent.com": true,
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://raw.githubusercontent.com/shanepadgett/crumbs/refs/heads/main/schemas/crumbs.schema.json": true,
     "https://schemastore.azurewebsites.net/": true,
-    "https://www.schemastore.org/": true
-  }
+    "https://www.schemastore.org/": true,
+  },
+  "editor.fontFamily": "'Monaspace Neon', Menlo, Monaco, 'Courier New', monospace",
 }

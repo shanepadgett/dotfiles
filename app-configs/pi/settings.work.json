@@ -1,20 +1,19 @@
 {
-  "lastChangelogVersion": "0.78.1",
+  "lastChangelogVersion": "0.81.1",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
+  "defaultModel": "gpt-5.6-sol",
   "enabledModels": [
-    "openai-codex/gpt-5.4-mini",
-    "openai-codex/gpt-5.5"
+    "anthropic/claude-opus-4-8",
+    "anthropic/claude-fable-5",
+    "openai-codex/gpt-5.6-terra",
+    "openai-codex/gpt-5.6-sol",
+    "openai-codex/gpt-5.6-luna"
   ],
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "high",
   "hideThinkingBlock": true,
   "packages": [
-    {
-      "source": "git:github.com/shanepadgett/crumbs",
-      "extensions": [
-        "-extensions/guardian/index.ts"
-      ]
-    }
+    "git:github.com/championswimmer/pi-cache-graph",
+    "npm:@shanepadgett/tau-agent"
   ],
   "transport": "auto",
   "collapseChangelog": true,
@@ -23,6 +22,16 @@
   "terminal": {
     "imageWidthCells": 80
   },
-  "theme": "everforest-dark-hard",
-  "shellCommandPrefix": ". \"$HOME/.config/work/env.sh\""
+  "theme": "dark/dark",
+  "shellCommandPrefix": ". \"$HOME/.config/work/env.sh\"",
+  "skills": [
+    "-skills/agent-browser/SKILL.md",
+    "-skills/frontend-design/SKILL.md",
+    "-skills/interview-me/SKILL.md"
+  ],
+  "steeringMode": "all",
+  "followUpMode": "all",
+  "showCacheMissNotices": true,
+  "enableInstallTelemetry": false,
+  "defaultProjectTrust": "always"
 }

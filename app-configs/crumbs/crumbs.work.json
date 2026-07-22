@@ -15,18 +15,28 @@
       "fast": false
     },
     "caveman": {
-      "enabled": true
+      "enabled": false,
+      "powers": []
     },
     "mcp": {
       "mcpServers": {
-        "foundry-pr6-preview": {
+        "foundry-sp-dev": {
           "enabled": false,
           "lifecycle": "lazy",
-          "url": "https://foundry-pr6-preview.px.nonprod.athenahealth.com/mcp",
+          "url": "https://foundry-sp-dev.px.nonprod.athenahealth.com/mcp",
           "headers": {
             "accept": "application/json, text/event-stream",
             "content-type": "application/json"
           }
+        },
+        "foundry-local": {
+          "lifecycle": "lazy",
+          "url": "http://127.0.0.1:8080/mcp",
+          "headers": {
+            "accept": "application/json, text/event-stream",
+            "content-type": "application/json"
+          },
+          "enabled": false
         }
       }
     }
