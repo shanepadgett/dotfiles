@@ -1,25 +1,60 @@
 {
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
-  "enabledModels": [
-    "openai-codex/gpt-5.5",
-    "github-copilot/claude-opus-4.8",
-    "github-copilot/gemini-3.1-pro-preview",
-    "github-copilot/gemini-3.5-flash"
-  ],
-  "defaultThinkingLevel": "xhigh",
   "hideThinkingBlock": true,
-  "transport": "websocket-cached",
+  "transport": "auto",
   "collapseChangelog": true,
   "treeFilterMode": "no-tools",
-  "quietStartup": false,
-  "terminal": {
-    "imageWidthCells": 120
-  },
+  "quietStartup": true,
   "theme": "dark",
-  "lastChangelogVersion": "0.79.6",
-  "packages": [],
+  "lastChangelogVersion": "0.87.1",
+  "packages": [
+    {
+      "source": "../../dev/open-source/tau-agent",
+      "extensions": [
+        "+packages/agent/extensions/session-memory/index.ts",
+        "-packages/agent/extensions/checkpoint/index.ts",
+        "+packages/agent/extensions/effort/index.ts"
+      ],
+      "skills": [
+        "-packages/agent/skills/writing-preferences/SKILL.md"
+      ]
+    }
+  ],
   "steeringMode": "all",
   "followUpMode": "all",
-  "enableInstallTelemetry": false
+  "enableInstallTelemetry": false,
+  "skills": [
+    "-skills/agent-browser/SKILL.md",
+    "-skills/reference-repo/SKILL.md",
+    "-skills/writing-preferences/SKILL.md",
+    "-skills/teach/SKILL.md"
+  ],
+  "showCacheMissNotices": true,
+  "defaultProjectTrust": "always",
+  "tuiMode": "fullscreen",
+  "cacheWarming": "streaming",
+  "markdown": {
+    "mermaid": "final"
+  },
+  "enabledModels": [
+    "openai-codex/gpt-6-astra",
+    "openai-codex/gpt-6-luna",
+    "openai-codex/gpt-6-sol",
+    "opencode-go/deepseek-v4.1-flash",
+    "opencode-go/glm-5.3",
+    "opencode-go/glm-5.3-flash",
+    "xai/grok-4.7",
+    "anthropic/claude-sonnet-5-5"
+  ],
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-sonnet-5-5",
+  "modelThinkingLevels": {
+    "openai-codex/gpt-6-sol": "max",
+    "openai-codex/gpt-6-luna": "max",
+    "openai-codex/gpt-6-astra": "medium",
+    "xai/grok-4.7": "high",
+    "opencode-go/glm-5.3-flash": "max",
+    "opencode-go/glm-5.3": "high",
+    "opencode-go/deepseek-v4.1-flash": "max",
+    "anthropic/claude-sonnet-5-5": "high"
+  }
 }

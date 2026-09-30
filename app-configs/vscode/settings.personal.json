@@ -9,10 +9,28 @@
     "https://developer.microsoft.com/json-schemas/": true,
     "https://json-schema.org/": true,
     "https://json.schemastore.org/": true,
+    "https://raw.githubusercontent.com": true,
     "https://raw.githubusercontent.com/devcontainers/spec/": true,
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://schemastore.azurewebsites.net/": true,
     "https://www.schemastore.org/": true
   },
-  "extensions.autoUpdateDelay": 48
+  "extensions.autoUpdateDelay": 48,
+  "diffEditor.hideUnchangedRegions.enabled": true,
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
+  "notebook.defaultFormatter": "biomejs.biome",
+  "editor.defaultFormatter": "biomejs.biome",
+  "workbench.colorTheme": "Dark Modern",
+  "terminal.integrated.macOptionIsMeta": true,
+  "chat.disableAIFeatures": true,
+  "explorer.confirmDragAndDrop": false,
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
 }

@@ -1,5 +1,29 @@
 // Zed settings
 {
+  "terminal": {
+    "option_as_meta": true,
+    "bell": "off"
+  },
+  "diff_view_style": "unified",
+  "theme": "Everforest Dark Hard (material)",
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "notify_when_agent_waiting": "all_screens",
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "restore_on_startup": "empty_tab",
   "show_edit_predictions": false,
   "telemetry": {
