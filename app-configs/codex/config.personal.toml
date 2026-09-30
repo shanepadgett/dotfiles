@@ -1,10 +1,13 @@
 suppress_unstable_features_warning = true
 personality = "pragmatic"
-model = "gpt-5.5"
+model = "gpt-6-astra"
 model_reasoning_effort = "low"
 sandbox_mode = "workspace-write"
 service_tier = "default"
 notify = [ "/Users/shanepadgett/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended" ]
+approval_policy = "on-request"
+approvals_reviewer = "user"
+model_verbosity = "low"
 
 [features]
 responses_websockets_v2 = true
@@ -16,36 +19,46 @@ notifications = true
 [sandbox_workspace_write]
 network_access = true
 
+[tui.model_availability_nux]
+gpt-6-astra = 2
+
 [mcp_servers.node_repl]
 args = []
-command = "/Applications/Codex.app/Contents/Resources/cua_node/bin/node_repl"
+command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
 startup_timeout_sec = 120
 
 [mcp_servers.node_repl.env]
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = "/Applications/Codex.app/Contents/Resources/cua_node/lib/node_modules"
-NODE_REPL_NODE_PATH = "/Applications/Codex.app/Contents/Resources/cua_node/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/shanepadgett/.codex"
+NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
+NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/shanepadgett/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 CODEX_HOME = "/Users/shanepadgett/.codex"
-NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "eb55d24cf065cd5311af6f99b16bade2b7a670790ff2db9accf60d012dd55dd1"
 BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.611.62324"
-CODEX_CLI_PATH = "/Applications/Codex.app/Contents/Resources/codex"
+BROWSER_USE_CODEX_APP_VERSION = "26.915.31945"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/shanepadgett/.codex/plugins/cache/openai-bundled/browser/26.915.31945/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_SERVICE_PATH = "/Users/shanepadgett/.codex/computer-use/Codex Computer Use.app"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex"
+
+[mcp_servers.computer-use]
+command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+args = [ "mcp" ]
+cwd = "."
+enabled = false
 
 [mcp_servers.pencil]
-command = "/Users/shanepadgett/.pencil/mcp/visual_studio_code/out/mcp-server-darwin-arm64"
-args = [ "--app", "visual_studio_code", "--agent", "codexCLI" ]
+command = "/Users/shanepadgett/.antigravity/extensions/highagency.pencildev-0.6.27-universal/out/mcp-server-darwin-arm64"
+args = [ "--app", "antigravity" ]
 
 [marketplaces.openai-bundled]
-last_updated = "2026-06-18T01:36:26Z"
 source_type = "local"
 source = "/Users/shanepadgett/.codex/.tmp/bundled-marketplaces/openai-bundled"
 
 [marketplaces.openai-primary-runtime]
-last_updated = "2026-06-17T03:38:26Z"
 source_type = "local"
 source = "/Users/shanepadgett/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
@@ -61,6 +74,16 @@ preventSleepWhileRunning = true
 keepRemoteControlAwakeWhilePluggedIn = true
 notifications-turn-mode = "always"
 selected-avatar-id = "codex"
+reviewDelivery = "detached"
+ambient-suggestions-enabled = false
+composerEnterBehavior = "cmdAlways"
+git-pull-request-merge-method = "squash"
+git-create-pull-request-as-draft = false
+dock-icon-preference = "app-default"
+conversationDetailMode = "STEPS_COMMANDS"
+realtimeVoiceScreenContextEnabled = true
+enabled-reasoning-efforts = [ "low", "medium", "high", "xhigh", "persistent", "max" ]
+show-context-window-usage = true
 
 [desktop.appearanceLightChromeTheme]
 accent = "#93b259"
@@ -88,6 +111,12 @@ diffAdded = "#9ccfd8"
 diffRemoved = "#908caa"
 skill = "#c4a7e7"
 
+[desktop.open-in-target-preferences]
+global = "vscode"
+
+[desktop.open-in-target-preferences.perPath]
+"/Users/shanepadgett/dev/personal/horror-game" = "vscode"
+
 [plugins."computer-use@openai-bundled"]
 enabled = true
 
@@ -106,7 +135,22 @@ enabled = true
 [plugins."presentations@openai-primary-runtime"]
 enabled = true
 
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."sites@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
 [plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
 enabled = true
 
 [projects."/Users/shanepadgett/Documents/Codex/2026-06-16/im-building-a-package-for-the"]
@@ -126,3 +170,65 @@ trust_level = "trusted"
 
 [projects."/Users/shanepadgett/Documents/Codex/2026-06-17/as-of-today-are-there-any"]
 trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-06-20/you"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-06-21/can-you-inspect-my-cmux-app"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-06-28/i"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-07-01/i-need-you-to-take-stock"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/dev/open-source/tau-agent"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-07-02/ca"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/dev/personal/horror-game"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-07-10/i"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-07-21/referenced-chatgpt-conversation-this-is-untrusted"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-07-24/realtime-voice-chat"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-08-06/referenced-chatgpt-conversation-this-is-an"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-08-25/referenced-chatgpt-conversation-this-is-an"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/dev/games/errata"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/dev/games/project-olympus"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/Documents/Codex/2026-09-05/how-x20"]
+trust_level = "trusted"
+
+[projects."/Users/shanepadgett/dev/open-source/fathom"]
+trust_level = "trusted"
+
+[shell_environment_policy.set]
+NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "8e86beb821b9afc846211798e0113bd4b9e79312dfcd135eb447bdb154f64071"
+
+[hooks.state]
+
+[hooks.state."/Users/shanepadgett/dev/open-source/fathom/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:9c85f77cfc12a1a06e003d819afc6790faba8e5c8cad29952ccf11e0e5793652"
+
+[hooks.state."/Users/shanepadgett/dev/open-source/fathom/.codex/hooks.json:stop:0:1"]
+trusted_hash = "sha256:0eb98f6285d1d287430afc22fbcfa13509727c2a59ec5df1b81aee4aef5d3cf3"
+
+[hooks.state."/Users/shanepadgett/dev/open-source/fathom/.codex/hooks.json:stop:0:2"]
+trusted_hash = "sha256:4826cf11a24fb721ad624526e76f9c91cc5c408e648884a5a91ee941941aba3a"
