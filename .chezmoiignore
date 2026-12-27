@@ -12,4 +12,5 @@ skills/**
 
 {{- if eq .profile "work" }}
 .claude/CLAUDE.md
+.agents/AGENTS.md
 {{- end }}
