@@ -9,3 +9,7 @@ skills/**
 .jenkins_token_pxjnk_nonprod
 .config/work/**
 {{- end }}
+
+{{- if eq .profile "work" }}
+.claude/CLAUDE.md
+{{- end }}
